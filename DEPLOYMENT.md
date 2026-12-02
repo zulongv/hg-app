@@ -30,7 +30,11 @@ node scripts/sync-release.mjs
 
 ## GitHub Pages
 
-地址：https://zulongv.github.io/hg-app/
+根域名地址：https://zulongv.github.io/
+
+根站由 `zulongv/zulongv.github.io` 仓库承载，其 Actions 每 6 小时读取本仓库 main 分支的页面代码、同步最新 Release 并发布，也可手动运行根站的 `Publish root download page` 工作流。页面只在本仓库维护，根站不复制维护第二套源码，浏览器打开时仍直接检查最新正式 Release。
+
+原项目地址 https://zulongv.github.io/hg-app/ 继续可用。
 
 `.github/workflows/pages.yml` 在 main 推送、正式 Release 发布/编辑、手动运行时同步版本并发布。每 6 小时再次同步，覆盖同 tag 替换附件而未产生 Release 事件的情况；GitHub 定时任务可能延迟。浏览器成功连接 API 时无需等待这个周期。
 
