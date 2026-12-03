@@ -40,13 +40,15 @@ node scripts/sync-release.mjs
 
 ## Cloudflare Pages 副本
 
-项目：`hg-app`；地址：https://hg-app-uon.pages.dev/
+项目：`hgdjv`；地址：https://hgdjv.pages.dev/
+
+原项目 `hg-app` 的 https://hg-app-uon.pages.dev/ 保留可用。
 
 此项目使用相同的 `site/` 直接部署，页面一样会查询最新 Release；静态兜底文件随部署更新。没有把本机 Cloudflare OAuth 凭据存入仓库或 Actions。
 
 ```sh
 node scripts/sync-release.mjs
-wrangler pages deploy site --project-name hg-app --branch main
+wrangler pages deploy site --project-name hgdjv --branch main
 ```
 
 当前 Cloudflare 是直接上传项目，未配置从 GitHub 自动部署网站代码。以后修改页面需执行上面的命令同步；若需要无人值守同步，可另行配置仅限 Pages 编辑权限的 API Token 和 GitHub Actions Secret。
